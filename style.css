@@ -1,0 +1,206 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    color: white;
+    font-family: 'Arial', sans-serif;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+#gameContainer {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    height: 100%;
+    max-height: 600px;
+    overflow: hidden;
+}
+
+#gameCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, #000428, #004e92);
+}
+
+#scoreDisplay {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: clamp(14px, 4vw, 20px);
+    text-shadow: 0 0 5px #00ffff, 0 0 10px #00ffff;
+    z-index: 5;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+#levelDisplay {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: clamp(14px, 4vw, 20px);
+    text-shadow: 0 0 5px #ff9900, 0 0 10px #ff9900;
+    z-index: 5;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+#gameOver {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(24px, 8vw, 48px);
+    color: #ff3366;
+    text-shadow: 0 0 10px #ff0000;
+    display: none;
+    text-align: center;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 400px;
+}
+
+#startScreen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.85);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    padding: 20px;
+}
+
+#startButton {
+    padding: 15px 30px;
+    font-size: clamp(18px, 5vw, 24px);
+    background: linear-gradient(to bottom, #00c6ff, #0072ff);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 0 15px #00c6ff;
+    transition: all 0.3s ease;
+    margin-top: 20px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+#startButton:hover, #startButton:active {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px #00c6ff;
+}
+
+#instructions {
+    margin-top: 30px;
+    text-align: center;
+    max-width: 90%;
+    line-height: 1.6;
+    color: #aaccff;
+    font-size: clamp(14px, 4vw, 16px);
+}
+
+.gameTitle {
+    font-size: clamp(32px, 10vw, 48px);
+    margin-bottom: 20px;
+    background: linear-gradient(to right, #00c6ff, #ff00cc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+    text-align: center;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+#mobileControls {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    width: 100%;
+    display: none;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 5;
+}
+
+.controlGroup {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.controlRow {
+    display: flex;
+    gap: 10px;
+}
+
+.controlButton {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    color: white;
+    font-size: 24px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    touch-action: manipulation;
+}
+
+.controlButton:active {
+    background: rgba(255, 255, 255, 0.4);
+    transform: scale(0.95);
+}
+
+.fireButton {
+    background: rgba(255, 50, 50, 0.3);
+    border-color: rgba(255, 100, 100, 0.5);
+    font-size: 20px;
+}
+
+.fireButton:active {
+    background: rgba(255, 50, 50, 0.5);
+}
+
+@media (max-width: 768px) {
+    #gameContainer {
+        max-height: 100vh;
+    }
+    
+    #mobileControls {
+        display: flex;
+    }
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+    50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1); }
+}

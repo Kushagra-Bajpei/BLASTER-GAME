@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BLASTER</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="gameContainer">
+        <canvas id="gameCanvas"></canvas>
+        <div id="scoreDisplay">Score: 0 | Lives: ❤️❤️❤️</div>
+        <div id="levelDisplay">Level: 1</div>
+        <div id="gameOver">
+            GAME OVER<br>
+            <span style="font-size: clamp(16px, 5vw, 24px)">Final Score: <span id="finalScore">0</span></span><br>
+            <span style="font-size: clamp(14px, 4vw, 20px)">Reached Level: <span id="finalLevel">1</span></span>
+        </div>
+        <div id="startScreen">
+            <h1 class="gameTitle">BLASTER</h1>
+            <button id="startButton">LAUNCH MISSION</button>
+            <div id="instructions">
+                <p>🚀 Use arrow keys or touch controls to navigate</p>
+                <p>💥 Press SPACE or FIRE button to shoot</p>
+                <p>☄️ Destroy asteroids to earn points</p>
+                <p>⚠️ Avoid collisions - you have 3 shields</p>
+                <p>🔥 Difficulty increases as you progress!</p>
+            </div>
+        </div>
+        
+        <div id="mobileControls">
+            <div class="controlGroup">
+                <div class="controlRow">
+                    <div class="controlButton" id="upButton">↑</div>
+                </div>
+                <div class="controlRow">
+                    <div class="controlButton" id="leftButton">←</div>
+                    <div class="controlButton" id="downButton">↓</div>
+                    <div class="controlButton" id="rightButton">→</div>
+                </div>
+            </div>
+            <div class="controlGroup">
+                <div class="controlButton fireButton" id="fireButton">FIRE</div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
